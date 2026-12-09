@@ -2,6 +2,14 @@
 
 Guide a scooting octo-cat along the seabed, jumping over coral and ducking under drifting jellyfish!
 
+![Octo Dash running on the badge](../../../.github/screenshots/octo_dash/demo.gif)
+
+<p>
+  <img src="../../../.github/screenshots/octo_dash/title.png" alt="Title screen" width="260">
+  <img src="../../../.github/screenshots/octo_dash/jump.png" alt="Jumping a jellyfish" width="260">
+  <img src="../../../.github/screenshots/octo_dash/run.png" alt="Mid-run" width="260">
+</p>
+
 ## Usage
 
 Open **Octo Dash** from the badge menu. No Wi-Fi or `secrets.py` is needed.

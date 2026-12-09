@@ -31,6 +31,22 @@ Those are what's in this repo.
 | [Morse](badge/apps/morse/) | Tap out Morse code with the SELECT button and see it turn into text. Learn mode teaches you one letter at a time. |
 | [Octo Dash](badge/apps/octo_dash/) | A running game. Jump over coral and duck under jellyfish as an octo-cat on the seabed. |
 | [Tilt Racer](badge/apps/tilt_racer/) | A racing game. Tilt the badge to steer and reach each checkpoint before the timer runs out. |
+| [Tokki](badge/apps/tokki/) | A pocket pet that eats your Claude Code tokens and dresses for the weather. Needs the feeder in `tools/` running on your computer. |
+
+## Screenshots
+
+<table>
+<tr>
+<td align="center"><img src=".github/screenshots/tokki/demo.gif" alt="Tokki" width="320"><br><b>Tokki</b></td>
+<td align="center"><img src=".github/screenshots/octo_dash/demo.gif" alt="Octo Dash" width="320"><br><b>Octo Dash</b></td>
+<td align="center"><img src=".github/screenshots/tilt_racer/demo.gif" alt="Tilt Racer" width="320"><br><b>Tilt Racer</b></td>
+</tr>
+<tr>
+<td align="center"><img src=".github/screenshots/beam/demo.gif" alt="Beam" width="320"><br><b>Beam</b></td>
+<td align="center"><img src=".github/screenshots/morse/demo.gif" alt="Morse" width="320"><br><b>Morse</b></td>
+<td align="center"><img src=".github/screenshots/badge/demo.gif" alt="Badge" width="320"><br><b>Badge</b></td>
+</tr>
+</table>
 
 ## Setup
 
