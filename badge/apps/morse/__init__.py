@@ -1,8 +1,8 @@
-"""Morse: key dots and dashes on SELECT and see them decoded as text.
+"""Morse: key dots and dashes on the diamond touch pad (or SELECT) and see them decoded.
 
 Timing follows standard Morse ratios, based on one "unit" (the dot length):
-  press shorter than 2 units   -> dot
-  press 2 units or longer      -> dash
+  press shorter than 1.5 units -> dot
+  press 1.5 units or longer    -> dash (a little early, so dashes need less holding)
   silence of 3 units           -> end of letter (decode it)
   silence of 7 units           -> end of word (add a space)
 UP/DOWN change the speed (words per minute); it is saved between visits.
@@ -72,6 +72,11 @@ for _key, _default, _hi in (("unlocked", 2, len(LEARN_ORDER)), ("best_streak", 0
 def unit_ms():
     # PARIS standard: one unit = 1200 / WPM milliseconds.
     return 1200 // state["wpm"]
+
+
+def dash_ms():
+    # A press this long or longer is a dash: 1.5 units (10 wpm: 180 ms).
+    return unit_ms() * 3 // 2
 
 
 text = ""                        # decoded text
@@ -158,6 +163,7 @@ def finish_letter(now):
 
 def handle_key(now):
     global key_down, pressed_at, released_at, symbol, word_spaced
+    # The key is SELECT: the diamond touch pad or the physical button.
     held = badge.held(BUTTON_SELECT)
     unit = unit_ms()
     if held and not key_down:
@@ -167,7 +173,7 @@ def handle_key(now):
         key_down = False
         released_at = now
         duration = now - pressed_at
-        symbol += "." if duration < unit * 2 else "-"
+        symbol += "." if duration < dash_ms() else "-"
         if len(symbol) > MAX_SYMBOL:
             finish_letter(now)
     elif not held:
@@ -185,16 +191,55 @@ def add_space():
     word_spaced = True
 
 
-# Only the five front buttons are used (UP, DOWN, LEFT, RIGHT, SELECT):
-# on this badge BACK/MENU come from touch pads, which can also fire SELECT.
+# ------------------------------------------------------------------ touch
+# The front art has capacitive touch pads. badge.held() reports a button when
+# either its physical switch or its touch pad is active; badge.touched() reports
+# only the pad. The four touch direction pads are ignored (they're easy to
+# brush by accident), so UP/DOWN/LEFT/RIGHT read the physical buttons only.
+# The other touch pads on the front, by shape (checked on the badge):
+#   circle      = BACK    -> delete (tap) / clear (hold)
+#   diamond     = SELECT  -> the Morse key
+#   left dash   = MENU    -> switch between the decoder and Learn
+#   right dash  = HOME    -> owned by the launcher
+_touched = getattr(badge, "touched", None)
+
+
+def touching(button):
+    if _touched is None:
+        return False
+    try:
+        return bool(_touched(button))
+    except Exception:
+        return False
+
+
+def physical(button):
+    """True while the physical switch (not the touch pad) is held."""
+    return badge.held(button) and not touching(button)
+
+
+_physical_was = {}
+
+
+def physical_pressed(button):
+    down = physical(button)
+    was = _physical_was.get(button, False)
+    _physical_was[button] = down
+    return down and not was
+
+
 HOLD_MS = 700           # hold LEFT/RIGHT this long for their second action
 hold_started = {}       # button -> ticks when it went down
 hold_fired = {}         # button -> long-press action already done
 
 
-def tap_or_hold(button, now):
-    """Return "tap" on a short press release, "hold" once a press lasts HOLD_MS."""
-    if badge.held(button):
+def tap_or_hold(button, now, down=None):
+    """Return "tap" on a short press release, "hold" once a press lasts HOLD_MS.
+
+    By default this reads the physical button only, so brushing a touch
+    direction pad does nothing. Pass down=touching for a touch pad.
+    """
+    if (down or physical)(button):
         if button not in hold_started:
             hold_started[button] = now
             hold_fired[button] = False
@@ -219,17 +264,43 @@ def next_view():
         pick_target()
 
 
+_touch_was = {}
+
+
+def touch_pressed(button):
+    down = touching(button)
+    was = _touch_was.get(button, False)
+    _touch_was[button] = down
+    return down and not was
+
+
+def toggle_learn():
+    """MENU pad: decoder -> Learn, and Learn or cheat sheet -> decoder."""
+    global view, symbol, feedback
+    view = LEARN if view == DECODE else DECODE
+    symbol = ""
+    feedback = ""
+    if view == LEARN:
+        pick_target()
+
+
 def handle_controls(now):
     global text, symbol, word_spaced, streak
-    if badge.pressed(BUTTON_UP) and state["wpm"] < MAX_WPM:
+    if physical_pressed(BUTTON_UP) and state["wpm"] < MAX_WPM:
         state["wpm"] += 1
         State.save("morse", state)
-    if badge.pressed(BUTTON_DOWN) and state["wpm"] > MIN_WPM:
+    if physical_pressed(BUTTON_DOWN) and state["wpm"] > MIN_WPM:
         state["wpm"] -= 1
         State.save("morse", state)
 
     right = tap_or_hold(BUTTON_RIGHT, now)
     left = tap_or_hold(BUTTON_LEFT, now)
+    # Touch shortcuts: the circle (BACK pad) works like the LEFT button,
+    # the left dash (MENU pad) flips to Learn.
+    back = tap_or_hold(BUTTON_BACK, now, touching)
+    if touch_pressed(BUTTON_MENU):
+        toggle_learn()
+        return
     if right == "hold":
         next_view()
         return
@@ -238,6 +309,8 @@ def handle_controls(now):
             next_view()
         return
     if view == LEARN:
+        if back in ("tap", "hold"):
+            symbol = ""            # the circle clears the marks keyed so far
         if left == "tap":
             # Skip: reveal this letter's code and move on, streak resets.
             symbol = ""
@@ -245,13 +318,13 @@ def handle_controls(now):
             known[target] = 0
             pick_target()
         return
-    if left == "tap":
+    if left == "tap" or back == "tap":
         if symbol:
             symbol = ""
         else:
             text = text[:-1]
         word_spaced = True
-    elif left == "hold":
+    elif left == "hold" or back == "hold":
         text = ""
         symbol = ""
         word_spaced = True
@@ -369,7 +442,7 @@ def draw_learn(now):
     draw_text(msg, (W - text_w(msg)) // 2, 186)
 
     screen.pen = DIM
-    draw_text("SELECT key  LEFT skip  hold RIGHT: codes", 10, H - 18)
+    draw_text("diamond key  circle clear  LEFT skip", 10, H - 18)
 
 
 def draw_symbol(y):
@@ -400,10 +473,10 @@ def draw_press_bar(now, y):
     screen.pen = PANEL
     screen.shape(shape.rounded_rectangle(left, y, width, height, 4))
     span = unit * 4
-    marker = left + width * 2 // 4
+    marker = left + width * dash_ms() // span
     if key_down:
         held_for = min(now - pressed_at, span)
-        screen.pen = AMBER if held_for < unit * 2 else GREEN
+        screen.pen = AMBER if held_for < dash_ms() else GREEN
         screen.shape(shape.rounded_rectangle(left, y, max(8, width * held_for // span), height, 4))
     screen.pen = SOFT
     screen.rectangle(marker - 1, y - 3, 2, height + 6)
@@ -443,7 +516,7 @@ def draw_main(now):
         y += line_h
 
     screen.pen = DIM
-    draw_text("LEFT del/hold clear  RIGHT space/hold learn", 10, H - 18)
+    draw_text("diamond key  circle del  left dash learn", 10, H - 18)
 
 
 def draw_cheat():
