@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Badge credentials (Wi-Fi passwords, contact details)
+secrets.py
+*secrets*.py
+!secrets.example.py
+badge_secrets_copy/
+
+# Local device backups (contain credentials and other people's details)
+badge_backups/
+
+# Personal photos
+badge/photos/
+
+# Backups made by the skill deploy script
+.badge-app-backups/
