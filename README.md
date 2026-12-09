@@ -37,14 +37,16 @@ Those are what's in this repo.
 
 <table>
 <tr>
-<td align="center"><img src=".github/screenshots/tokki/demo.gif" alt="Tokki" width="320"><br><b>Tokki</b></td>
-<td align="center"><img src=".github/screenshots/octo_dash/demo.gif" alt="Octo Dash" width="320"><br><b>Octo Dash</b></td>
-<td align="center"><img src=".github/screenshots/tilt_racer/demo.gif" alt="Tilt Racer" width="320"><br><b>Tilt Racer</b></td>
+<td align="center"><img src=".github/screenshots/tokki/demo.gif" alt="Tokki" width="360"><br><b>Tokki</b></td>
+<td align="center"><img src=".github/screenshots/octo_dash/demo.gif" alt="Octo Dash" width="360"><br><b>Octo Dash</b></td>
 </tr>
 <tr>
-<td align="center"><img src=".github/screenshots/beam/demo.gif" alt="Beam" width="320"><br><b>Beam</b></td>
-<td align="center"><img src=".github/screenshots/morse/demo.gif" alt="Morse" width="320"><br><b>Morse</b></td>
-<td align="center"><img src=".github/screenshots/badge/demo.gif" alt="Badge" width="320"><br><b>Badge</b></td>
+<td align="center"><img src=".github/screenshots/tilt_racer/demo.gif" alt="Tilt Racer" width="360"><br><b>Tilt Racer</b></td>
+<td align="center"><img src=".github/screenshots/beam/demo.gif" alt="Beam" width="360"><br><b>Beam</b></td>
+</tr>
+<tr>
+<td align="center"><img src=".github/screenshots/morse/demo.gif" alt="Morse" width="360"><br><b>Morse</b></td>
+<td align="center"><img src=".github/screenshots/badge/demo.gif" alt="Badge" width="360"><br><b>Badge</b></td>
 </tr>
 </table>
 
