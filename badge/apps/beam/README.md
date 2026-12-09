@@ -2,6 +2,14 @@
 
 Beam lets you type a short message on an on-screen keyboard and send it to a nearby badge.
 
+![Beam running on the badge](../../../.github/screenshots/beam/demo.gif)
+
+<p>
+  <img src="../../../.github/screenshots/beam/home.png" alt="Home screen" width="260">
+  <img src="../../../.github/screenshots/beam/keyboard.png" alt="Typing a message" width="260">
+  <img src="../../../.github/screenshots/beam/ready-to-beam.png" alt="Ready to beam" width="260">
+</p>
+
 ## Usage
 
 Open **Beam** on both badges. No Wi-Fi is needed: badges talk over Bluetooth

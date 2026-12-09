@@ -1,0 +1,10 @@
+[Unit]
+Description=Tokki feeder: serves Claude Code token counts to the badge
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/dev/github_badge/tools/tokki_feeder.py --port 8765
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

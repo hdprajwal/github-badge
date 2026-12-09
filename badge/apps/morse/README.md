@@ -2,6 +2,13 @@
 
 Morse decodes the dots and dashes you key on the badge's diamond touch pad into text.
 
+![Morse running on the badge](../../../.github/screenshots/morse/demo.gif)
+
+<p>
+  <img src="../../../.github/screenshots/morse/decoding-1.png" alt="Keying a dash" width="260">
+  <img src="../../../.github/screenshots/morse/decoding-2.png" alt="HELLO decoded" width="260">
+</p>
+
 ## Usage
 
 Open **Morse** from the badge menu. No Wi-Fi or `secrets.py` is needed.

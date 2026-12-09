@@ -2,6 +2,13 @@
 
 Badge flips between QR cards for your GitHub and LinkedIn so people can scan either one.
 
+![Badge running on the badge](../../../.github/screenshots/badge/demo.gif)
+
+<p>
+  <img src="../../../.github/screenshots/badge/github-card.png" alt="GitHub card" width="260">
+  <img src="../../../.github/screenshots/badge/linkedin-card.png" alt="LinkedIn card" width="260">
+</p>
+
 ## Usage
 
 Open **Badge** from the badge menu. Each card shows your name, the profile

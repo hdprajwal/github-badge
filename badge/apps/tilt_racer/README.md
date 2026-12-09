@@ -2,6 +2,14 @@
 
 Tilt Racer is a top-down road racer where you steer by tilting the badge and race the clock between checkpoints.
 
+![Tilt Racer running on the badge](../../../.github/screenshots/tilt_racer/demo.gif)
+
+<p>
+  <img src="../../../.github/screenshots/tilt_racer/title.png" alt="Title screen" width="260">
+  <img src="../../../.github/screenshots/tilt_racer/racing.png" alt="Racing" width="260">
+  <img src="../../../.github/screenshots/tilt_racer/traffic.png" alt="Passing traffic" width="260">
+</p>
+
 ## Usage
 
 Open **Tilt Racer** from the badge menu. No Wi-Fi or extra hardware is needed.
